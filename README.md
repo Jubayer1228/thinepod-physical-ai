@@ -64,3 +64,9 @@ Requires Thinepod billing + `VAST_API_KEY` on the server. Isaac/Cosmos need `NGC
 ## License
 
 Apache-2.0
+
+## Verify
+
+```bash
+THINEPOD_API=http://127.0.0.1:3001 python scripts/e2e_verify.py
+```
