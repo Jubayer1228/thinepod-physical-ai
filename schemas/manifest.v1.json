@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://thinepod.com/schemas/pa-manifest-v1.json",
+  "title": "Thinepod Physical AI stage manifest",
+  "type": "object",
+  "required": ["stage", "kind", "runId", "writtenAt"],
+  "properties": {
+    "stage": { "type": "string" },
+    "kind": {
+      "type": "string",
+      "enum": ["simulation", "training", "edge", "synthetic", "local", "inference"]
+    },
+    "runId": { "type": "string" },
+    "writtenAt": { "type": "string", "format": "date-time" },
+    "payload": { "type": "object" },
+    "files": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "uri"],
+        "properties": {
+          "name": { "type": "string" },
+          "uri": { "type": "string" }
+        }
+      }
+    },
+    "contract": {
+      "type": "object",
+      "properties": {
+        "formats": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": ["mp4", "json", "safetensors", "urdf", "mcap"]
+          }
+        }
+      }
+    }
+  }
+}
